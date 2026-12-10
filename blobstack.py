@@ -16,21 +16,21 @@ from shapely import affinity
 from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.ops import unary_union
 
-NAMES = """Ichigo Gubser
-Azra Akinaltug
-Amr Shahin
-Milosz Münkner
-Felicidad Sommer
-Belen Suarez De Lemoine
-Zuzanna Grzybowska
-Sarvar Istadmurodov
-Sebastian Dannenfeldt
-Anna Aldinger
-Petr Kossyi
-Aleksandra Mitrovic
-Maria Paula Pereira Alves
-Maxim Schroeder
-Clemens Schah Sedi""".splitlines()
+NAMES = """Lena Hoffmann
+Jonas Weber
+Mira Okafor
+Tomasz Nowak
+Sofia Marquez
+Elias Brandt
+Yuki Tanaka
+Noah Fischer
+Amara Diallo
+Felix Lindqvist
+Clara Rossi
+Malik Haddad
+Ida Sørensen
+Leon Petrovic
+Hanna Kowalczyk""".splitlines()
 
 # ---- parameters (font size = 1 unit of everything else) -----------------
 FS = 60.0            # font size in px/pt
