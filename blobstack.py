@@ -1,17 +1,18 @@
 """Generate a stacked 'blob' typography graphic as pure vector SVG.
 
 Each name sits on a rotated rounded box; the boxes are merged into one
-organic shape with soft fillets. Text is converted to outlines (Helvetica).
+organic shape with soft fillets. Text is converted to outlines (Basically A Mono).
 
 Usage: python blobstack.py [seed]
 """
 import math
+import os
 import random
 import sys
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTCollection
+from fontTools.ttLib import TTFont
 from shapely import affinity
 from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.ops import unary_union
@@ -47,13 +48,11 @@ BAR_W = 0.055        # thickness of the separator bar
 MARGIN = 1.0
 UPPERCASE = True
 
-FONT_PATH = "/System/Library/Fonts/Helvetica.ttc"
-FONT_INDEX = 0       # 0 = Helvetica Regular
+FONT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "BasicallyAMono-Medium.otf")
 
 
 def load_font():
-    font = TTCollection(FONT_PATH).fonts[FONT_INDEX]
-    return font
+    return TTFont(FONT_PATH)
 
 
 def text_path(font, text, scale):
